@@ -1,0 +1,110 @@
+<!doctype html>
+<!-- 由 scripts/build.mjs 產生。更新 data/projects.json 後請重新建置。 -->
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f5ef">
+  <meta name="description" content="喝水小鎮的極簡版，每喝一次水就為灰色格子地上的線條植物下一場藍色雨。">
+  <title>Simple Water Town | Dotdot 專案索引</title>
+  <link rel="canonical" href="https://dot7dot.github.io/Repo-Guide-for-Dotdot/projects/simple-water-town/">
+  <link rel="icon" href="../../public/icon.png" type="image/png">
+  <link rel="stylesheet" href="../../public/styles.css">
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">跳到主要內容</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="../../" aria-label="Dotdot 專案索引首頁"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>Dotdot<span class="brand-period">.</span></span></a>
+      <nav aria-label="主導覽">
+        <a class="header-index" href="../../#projects">專案索引</a>
+        <a class="button button--outline" href="https://github.com/Dot7dot">GitHub <span class="arrow" aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+  <main class="shell detail" id="main" tabindex="-1">
+    <a class="back-link" href="../../#projects"><span class="arrow" aria-hidden="true">←</span> 回到專案一覽</a>
+    <header class="detail-hero tone-health">
+      <div class="detail-meta">
+        <span class="card-category"><span class="category-mark" aria-hidden="true"></span>生活健康</span>
+        <span class="detail-date">建立於 <time datetime="2026-12-08">2026.12.08</time></span>
+      </div>
+      <h1>Simple Water Town</h1>
+      <p>喝水小鎮的極簡版，每喝一次水就為灰色格子地上的線條植物下一場藍色雨。</p>
+      <div class="detail-actions">
+        <a class="button button--outline" href="https://github.com/Dot7dot/Simple-Water-Town">GitHub 原始碼 <span class="arrow" aria-hidden="true">↗</span></a>
+      </div>
+    </header>
+    <div class="detail-body">
+      <nav class="section-nav" aria-label="詳情目錄">
+        <ul><li><a href="#overview">專案簡介</a></li><li><a href="#stack">使用技術</a></li><li><a href="#architecture">架構概覽</a></li><li><a href="#implementation">詳細架構</a></li><li><a href="#ideas">未來擴充構想</a></li></ul>
+      </nav>
+      <div class="detail-content">
+        <section id="overview" class="detail-section">
+          <h2>專案簡介</h2>
+          <p>沿用喝水小鎮的玩法，但畫面改成柔和灰色立體風格的 2D 俯瞰格子地，植物是統一線寬的線條圖示，沒有建築、商店和 3D 場景。記錄喝水後會下雨灌溉，新植物先長成小突起，首次長出時跳出可翻面的植物卡。土地最大擴建到 5×5，達到後開放熱帶雨林與海底領地。</p>
+        </section>
+        <section id="stack" class="detail-section">
+          <h2>使用技術</h2>
+          <dl class="stack-list">
+            <div><dt>Canvas 2D</dt><dd>在 2D 格子地上繪製地形、植物圖示、藍色雨與截圖。</dd></div>
+            <div><dt>JavaScript</dt><dd>將喝水、成長、枯萎與領地規則獨立於介面，可在 Node 測試。</dd></div>
+            <div><dt>PWA / localStorage</dt><dd>以 Service Worker 離線使用，並用獨立的存檔與快取名稱和喝水小鎮並存。</dd></div>
+            <div><dt>Python</dt><dd>用工具把三張線條圖示表裁成大小一致、線寬統一的植物圖示。</dd></div>
+          </dl>
+        </section>
+        <section id="architecture" class="detail-section">
+          <h2>架構概覽</h2>
+          <p>遊戲規則層與 Water Town 相同，不碰介面，領地以視圖切換並共用同一份存檔。畫面層改用 Canvas 繪製的 2D 格子地，介面沿用同一組動作。存檔與離線快取使用自己的名稱，不會覆蓋同網域的喝水小鎮。</p>
+          <ol class="flow tone-health" role="list" aria-label="資料流程">
+            <li>選水壺並記錄飲量</li><li>計算有效水量與上限</li><li>下雨灌溉並成長</li><li>更新格子地與存檔</li>
+          </ol>
+          <div class="related">
+            <span>相關專案</span>
+            <a href="../water-town/">Water Town <span class="arrow" aria-hidden="true">→</span></a>
+          </div>
+        </section>
+        <section id="implementation" class="detail-section">
+          <h2>詳細架構</h2>
+          <ul class="module-list">
+            <li>
+              <h3>規則與領地</h3>
+              <p>規則層處理有效水量、植物成長、三天沒喝水的枯萎與腐質，以及 6,000 ml 每日上限與一小時 1,000 ml 提醒。超過上限的水不讓植物生長，每多喝 100 ml 就有陸地植物的根泡爛，土地最大 5×5 並開放下一個領地。</p>
+              <ul class="file-links" aria-label="對應原始碼"><li><a href="https://github.com/Dot7dot/Simple-Water-Town/blob/main/js/game.js"><code>js/game.js</code><span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="https://github.com/Dot7dot/Simple-Water-Town/blob/main/js/data.js"><code>js/data.js</code><span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="https://github.com/Dot7dot/Simple-Water-Town/blob/main/js/realmdata.js"><code>js/realmdata.js</code><span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="https://github.com/Dot7dot/Simple-Water-Town/blob/main/tests/game.test.mjs"><code>tests/game.test.mjs</code><span class="arrow" aria-hidden="true">↗</span></a></li></ul>
+            </li>
+            <li>
+              <h3>2D 格子地與手勢</h3>
+              <p>以 Canvas 畫出灰色浮凸格子、淡藍水面和線條植物，植物依成長階段縮放。支援雙指縮放、拖曳與截圖，沒有圖示的植物先以 X 顯示。</p>
+              <ul class="file-links" aria-label="對應原始碼"><li><a href="https://github.com/Dot7dot/Simple-Water-Town/blob/main/js/board.js"><code>js/board.js</code><span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="https://github.com/Dot7dot/Simple-Water-Town/blob/main/js/icons.js"><code>js/icons.js</code><span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="https://github.com/Dot7dot/Simple-Water-Town/blob/main/css/app.css"><code>css/app.css</code><span class="arrow" aria-hidden="true">↗</span></a></li></ul>
+            </li>
+            <li>
+              <h3>介面與植物卡</h3>
+              <p>介面控制器處理喝水、日記、圖鑑、設定與領地切換。首次長出新植物會跳出點一下翻面的卡片，正面是植物、背面是介紹，圖鑑也使用同一張卡片。</p>
+              <ul class="file-links" aria-label="對應原始碼"><li><a href="https://github.com/Dot7dot/Simple-Water-Town/blob/main/js/app.js"><code>js/app.js</code><span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="https://github.com/Dot7dot/Simple-Water-Town/blob/main/js/ui.js"><code>js/ui.js</code><span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="https://github.com/Dot7dot/Simple-Water-Town/blob/main/js/i18n.js"><code>js/i18n.js</code><span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="https://github.com/Dot7dot/Simple-Water-Town/blob/main/js/loader.js"><code>js/loader.js</code><span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="https://github.com/Dot7dot/Simple-Water-Town/blob/main/js/main.js"><code>js/main.js</code><span class="arrow" aria-hidden="true">↗</span></a></li></ul>
+            </li>
+            <li>
+              <h3>圖示工具與離線</h3>
+              <p>工具從原始圖示表裁出每個圖示，找出線條中心線後以同一支圓頭筆重描，使所有植物線寬一致。Service Worker 只管理 swt- 開頭的快取。</p>
+              <ul class="file-links" aria-label="對應原始碼"><li><a href="https://github.com/Dot7dot/Simple-Water-Town/blob/main/tools/normalize_icons.py"><code>tools/normalize_icons.py</code><span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="https://github.com/Dot7dot/Simple-Water-Town/blob/main/sw.js"><code>sw.js</code><span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="https://github.com/Dot7dot/Simple-Water-Town/blob/main/manifest.webmanifest"><code>manifest.webmanifest</code><span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="https://github.com/Dot7dot/Simple-Water-Town/blob/main/.github/workflows/pages.yml"><code>.github/workflows/pages.yml</code><span class="arrow" aria-hidden="true">↗</span></a></li></ul>
+            </li>
+          </ul>
+        </section>
+        <section id="ideas" class="detail-section ideas tone-health">
+          <h2>未來擴充構想</h2>
+          <ul>
+            <li><h3>補齊缺少的圖示</h3><p>為目前顯示 X 的植物畫上線條圖示，讓圖鑑完整。</p></li>
+            <li><h3>黑白截圖卡</h3><p>拍照時輸出帶日期與喝水量的簡約卡片，方便分享。</p></li>
+            <li><h3>喝水節奏圖</h3><p>把每日飲量畫成輕量的線條圖，在日記裡看出一週的變化。</p></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <span>Dotdot · 公開 GitHub 專案</span>
+      <a href="#top">回到頂端 <span class="arrow" aria-hidden="true">↑</span></a>
+    </div>
+  </footer>
+</body>
+</html>

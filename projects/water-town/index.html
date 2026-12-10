@@ -50,7 +50,7 @@
           <dl class="stack-list">
             <div><dt>Three.js</dt><dd>即時渲染島嶼、植物、建築與畫面截圖。</dd></div>
             <div><dt>JavaScript</dt><dd>將成長、解鎖與擺放規則獨立於介面。</dd></div>
-            <div><dt>PWA / localStorage</dt><dd>在裝置保存日記與小鎮，離線也可使用。</dd></div>
+            <div><dt>PWA / localStorage</dt><dd>在裝置保存日記與小鎮，離線也可使用，Service Worker 只管理自己的快取。</dd></div>
             <div><dt>Node.js</dt><dd>以內建測試執行器驗證遊戲規則。</dd></div>
           </dl>
         </section>
@@ -60,6 +60,10 @@
           <ol class="flow tone-health" role="list" aria-label="資料流程">
             <li>選水壺和飲量</li><li>計算水量及成長</li><li>解鎖領地並存檔</li><li>更新 3D 場景</li>
           </ol>
+          <div class="related">
+            <span>相關專案</span>
+            <a href="../simple-water-town/">Simple Water Town <span class="arrow" aria-hidden="true">→</span></a>
+          </div>
         </section>
         <section id="implementation" class="detail-section">
           <h2>詳細架構</h2>
@@ -76,7 +80,7 @@
             </li>
             <li>
               <h3>載入和離線</h3>
-              <p>先呈現載入畫面再啟動 3D 場景，Service Worker 準備離線需要的靜態檔。日記與小鎮都能從本機存檔恢復。</p>
+              <p>先呈現載入畫面再啟動 3D 場景，Service Worker 準備離線需要的靜態檔。因為同網域還有簡單喝水小鎮，它只清除 wt- 開頭的舊快取。日記與小鎮都能從本機存檔恢復。</p>
               <ul class="file-links" aria-label="對應原始碼"><li><a href="https://github.com/Dot7dot/Water-Town/blob/main/js/main.js"><code>js/main.js</code><span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="https://github.com/Dot7dot/Water-Town/blob/main/js/game.js"><code>js/game.js</code><span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="https://github.com/Dot7dot/Water-Town/blob/main/sw.js"><code>sw.js</code><span class="arrow" aria-hidden="true">↗</span></a></li></ul>
             </li>
           </ul>

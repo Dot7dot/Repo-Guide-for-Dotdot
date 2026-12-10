@@ -1,0 +1,101 @@
+<!doctype html>
+<!-- 由 scripts/build.mjs 產生。更新 data/projects.json 後請重新建置。 -->
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f5ef">
+  <meta name="description" content="把朋友群組的宜蘭二日遊訊息整理成可翻閱的互動行程網頁。">
+  <title>Trip Friends | Dotdot 專案索引</title>
+  <link rel="canonical" href="https://dot7dot.github.io/Repo-Guide-for-Dotdot/projects/trip-friends/">
+  <link rel="icon" href="../../public/icon.png" type="image/png">
+  <link rel="stylesheet" href="../../public/styles.css">
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">跳到主要內容</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="../../" aria-label="Dotdot 專案索引首頁"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>Dotdot<span class="brand-period">.</span></span></a>
+      <nav aria-label="主導覽">
+        <a class="header-index" href="../../#projects">專案索引</a>
+        <a class="button button--outline" href="https://github.com/Dot7dot">GitHub <span class="arrow" aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+  <main class="shell detail" id="main" tabindex="-1">
+    <a class="back-link" href="../../#projects"><span class="arrow" aria-hidden="true">←</span> 回到專案一覽</a>
+    <header class="detail-hero tone-tools">
+      <div class="detail-meta">
+        <span class="card-category"><span class="category-mark" aria-hidden="true"></span>實用工具</span>
+        <span class="detail-date">建立於 <time datetime="2026-12-01">2026.12.01</time></span>
+      </div>
+      <h1>Trip Friends</h1>
+      <p>把朋友群組的宜蘭二日遊訊息整理成可翻閱的互動行程網頁。</p>
+      <div class="detail-actions">
+        <a class="button button--outline" href="https://github.com/Dot7dot/Trip-Friends-Claude-Made">GitHub 原始碼 <span class="arrow" aria-hidden="true">↗</span></a>
+      </div>
+    </header>
+    <div class="detail-body">
+      <nav class="section-nav" aria-label="詳情目錄">
+        <ul><li><a href="#overview">專案簡介</a></li><li><a href="#stack">使用技術</a></li><li><a href="#architecture">架構概覽</a></li><li><a href="#implementation">詳細架構</a></li><li><a href="#ideas">未來擴充構想</a></li></ul>
+      </nav>
+      <div class="detail-content">
+        <section id="overview" class="detail-section">
+          <h2>專案簡介</h2>
+          <p>將 LINE 群組「逐鹿中原」的 12 月 5 日至 6 日行程做成單頁網頁。可切換第一天與第二天，每個行程是時間軸卡片，點開有說明、地址與 Google 地圖連結，並附全程路線。頁面依台北時間顯示出發倒數、現在進行中與下一站，景點有可左右滑動的照片、燈箱和照片來源標示，也保留原始 LINE 截圖。</p>
+        </section>
+        <section id="stack" class="detail-section">
+          <h2>使用技術</h2>
+          <dl class="stack-list">
+            <div><dt>HTML / CSS</dt><dd>單頁版面、淺色與深色主題，以及時間軸卡片與燈箱。</dd></div>
+            <div><dt>JavaScript</dt><dd>以原生程式碼渲染行程、燈箱與倒數，無相依套件。</dd></div>
+            <div><dt>Intl.DateTimeFormat</dt><dd>以台北時區判斷旅程目前進行到哪一站。</dd></div>
+            <div><dt>Wikimedia Commons 照片</dt><dd>景點照片縮圖後放入專案，並於頁面標示作者與授權。</dd></div>
+          </dl>
+        </section>
+        <section id="architecture" class="detail-section">
+          <h2>架構概覽</h2>
+          <p>index.html 內以物件定義兩天的行程、景點照片與 LINE 截圖清單。渲染函式依選定日期產生時間軸，並每隔一段時間依台北時間重算狀態標記。照片、燈箱與倒數都是同一頁內的獨立函式，不需要建置。</p>
+          <ol class="flow tone-tools" role="list" aria-label="資料流程">
+            <li>讀取行程資料</li><li>依日期渲染時間軸</li><li>以台北時間標示目前站點</li><li>展開詳情或開啟照片燈箱</li>
+          </ol>
+        </section>
+        <section id="implementation" class="detail-section">
+          <h2>詳細架構</h2>
+          <ul class="module-list">
+            <li>
+              <h3>行程資料</h3>
+              <p>兩天的行程以物件定義，每個項目有時間、標題、說明、地圖查詢字串與照片清單。全程路線由起點、途經點與終點組成 Google 地圖連結。</p>
+              <ul class="file-links" aria-label="對應原始碼"><li><a href="https://github.com/Dot7dot/Trip-Friends-Claude-Made/blob/main/index.html"><code>index.html</code><span class="arrow" aria-hidden="true">↗</span></a></li></ul>
+            </li>
+            <li>
+              <h3>狀態與倒數</h3>
+              <p>以台北時區取得目前時間，判斷出發前、旅程中或結束，並標示現在進行中與下一站。出發前顯示倒數，所選日期會記在本機。</p>
+              <ul class="file-links" aria-label="對應原始碼"><li><a href="https://github.com/Dot7dot/Trip-Friends-Claude-Made/blob/main/index.html"><code>index.html</code><span class="arrow" aria-hidden="true">↗</span></a></li></ul>
+            </li>
+            <li>
+              <h3>照片與來源</h3>
+              <p>景點照片可左右滑動，點擊後開啟燈箱並支援前後切換。照片來源與授權另列於 CREDITS.md，頁面也有對應的照片來源區塊。</p>
+              <ul class="file-links" aria-label="對應原始碼"><li><a href="https://github.com/Dot7dot/Trip-Friends-Claude-Made/blob/main/index.html"><code>index.html</code><span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="https://github.com/Dot7dot/Trip-Friends-Claude-Made/blob/main/images/places/CREDITS.md"><code>images/places/CREDITS.md</code><span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="https://github.com/Dot7dot/Trip-Friends-Claude-Made/blob/main/images/places/annong-1.jpg"><code>images/places/annong-1.jpg</code><span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="https://github.com/Dot7dot/Trip-Friends-Claude-Made/blob/main/images/places/fulong-1.jpg"><code>images/places/fulong-1.jpg</code><span class="arrow" aria-hidden="true">↗</span></a></li></ul>
+            </li>
+          </ul>
+        </section>
+        <section id="ideas" class="detail-section ideas tone-tools">
+          <h2>未來擴充構想</h2>
+          <ul>
+            <li><h3>分帳與備忘</h3><p>在行程旁加上簡單的分帳與攜帶物品清單。</p></li>
+            <li><h3>天氣與交通提示</h3><p>為每個站點補上當日天氣與預估車程。</p></li>
+            <li><h3>可編輯行程</h3><p>讓行程改由資料檔載入，方便套用到下一次旅行。</p></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <span>Dotdot · 公開 GitHub 專案</span>
+      <a href="#top">回到頂端 <span class="arrow" aria-hidden="true">↑</span></a>
+    </div>
+  </footer>
+</body>
+</html>

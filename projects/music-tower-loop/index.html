@@ -1,0 +1,101 @@
+<!doctype html>
+<!-- 由 scripts/build.mjs 產生。更新 data/projects.json 後請重新建置。 -->
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f5ef">
+  <meta name="description" content="把鼓放進八拍循環裡守住舞台的節奏塔防遊戲。">
+  <title>Music Tower Loop | Dotdot 專案索引</title>
+  <link rel="canonical" href="https://dot7dot.github.io/Repo-Guide-for-Dotdot/projects/music-tower-loop/">
+  <link rel="icon" href="../../public/icon.png" type="image/png">
+  <link rel="stylesheet" href="../../public/styles.css">
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">跳到主要內容</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="../../" aria-label="Dotdot 專案索引首頁"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>Dotdot<span class="brand-period">.</span></span></a>
+      <nav aria-label="主導覽">
+        <a class="header-index" href="../../#projects">專案索引</a>
+        <a class="button button--outline" href="https://github.com/Dot7dot">GitHub <span class="arrow" aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+  <main class="shell detail" id="main" tabindex="-1">
+    <a class="back-link" href="../../#projects"><span class="arrow" aria-hidden="true">←</span> 回到專案一覽</a>
+    <header class="detail-hero tone-play">
+      <div class="detail-meta">
+        <span class="card-category"><span class="category-mark" aria-hidden="true"></span>遊戲</span>
+        <span class="detail-date">建立於 <time datetime="2026-11-26">2026.11.26</time></span>
+      </div>
+      <h1>Music Tower Loop</h1>
+      <p>把鼓放進八拍循環裡守住舞台的節奏塔防遊戲。</p>
+      <div class="detail-actions">
+        <a class="button button--outline" href="https://github.com/Dot7dot/Music-Tower-Loop">GitHub 原始碼 <span class="arrow" aria-hidden="true">↗</span></a>
+      </div>
+    </header>
+    <div class="detail-body">
+      <nav class="section-nav" aria-label="詳情目錄">
+        <ul><li><a href="#overview">專案簡介</a></li><li><a href="#stack">使用技術</a></li><li><a href="#architecture">架構概覽</a></li><li><a href="#implementation">詳細架構</a></li><li><a href="#ideas">未來擴充構想</a></li></ul>
+      </nav>
+      <div class="detail-content">
+        <section id="overview" class="detail-section">
+          <h2>專案簡介</h2>
+          <p>玩家把大鼓、小鼓、銅鈸與通通鼓拖到八個拍位上，光標每次經過士兵就會發出鼓聲並攻擊沿圓形軌道前進的怪物。教學有五個循序解鎖的八小節關卡，依序介紹各樂器、重拍加成與兩種以上樂器的組合，之後進入 32 小節的正式關卡。</p>
+        </section>
+        <section id="stack" class="detail-section">
+          <h2>使用技術</h2>
+          <dl class="stack-list">
+            <div><dt>Canvas 2D</dt><dd>繪製圓形軌道、怪物、特效與血量。</dd></div>
+            <div><dt>Web Audio API</dt><dd>以音訊時鐘排程，並用振盪器與雜訊合成各種鼓聲。</dd></div>
+            <div><dt>JavaScript</dt><dd>單檔 ES 程式碼，以指標事件處理拖曳與點選部署。</dd></div>
+            <div><dt>localStorage</dt><dd>保存已解鎖的教學關卡進度。</dd></div>
+          </dl>
+        </section>
+        <section id="architecture" class="detail-section">
+          <h2>架構概覽</h2>
+          <p>所有程式放在單一 index.html。排程函式依音訊時間預先產生拍點事件，主迴圈再依事件時間觸發攻擊與生怪，因此聲音與畫面的節奏一致。關卡設定、部署目標與解鎖條件集中在 lessons 陣列。</p>
+          <ol class="flow tone-play" role="list" aria-label="資料流程">
+            <li>拖曳樂器到拍位</li><li>排程八拍循環</li><li>光標觸發攻擊</li><li>怪物受傷或進入終點</li><li>通關後解鎖下一關</li>
+          </ol>
+        </section>
+        <section id="implementation" class="detail-section">
+          <h2>詳細架構</h2>
+          <ul class="module-list">
+            <li>
+              <h3>關卡與部署</h3>
+              <p>教學與正式關卡以陣列定義，每關限制可用樂器種類與士兵數量，並檢查目標是否達成。部署支援拖曳、點選與擺位交換。</p>
+              <ul class="file-links" aria-label="對應原始碼"><li><a href="https://github.com/Dot7dot/Music-Tower-Loop/blob/main/index.html"><code>index.html</code><span class="arrow" aria-hidden="true">↗</span></a></li></ul>
+            </li>
+            <li>
+              <h3>音訊與排程</h3>
+              <p>以振盪器和雜訊合成大鼓、小鼓、銅鈸與通通鼓，每四小節的最後一小節加入過門。事件在音訊時鐘前一小段時間預先排入佇列。</p>
+              <ul class="file-links" aria-label="對應原始碼"><li><a href="https://github.com/Dot7dot/Music-Tower-Loop/blob/main/index.html"><code>index.html</code><span class="arrow" aria-hidden="true">↗</span></a></li></ul>
+            </li>
+            <li>
+              <h3>戰鬥與結算</h3>
+              <p>攻擊目標為最接近終點的怪物，重拍、雙重拍與四種樂器齊備會提高傷害。通關時更新解鎖進度並存在本機。</p>
+              <ul class="file-links" aria-label="對應原始碼"><li><a href="https://github.com/Dot7dot/Music-Tower-Loop/blob/main/index.html"><code>index.html</code><span class="arrow" aria-hidden="true">↗</span></a></li></ul>
+            </li>
+          </ul>
+        </section>
+        <section id="ideas" class="detail-section ideas tone-play">
+          <h2>未來擴充構想</h2>
+          <ul>
+            <li><h3>更多樂器與敵人</h3><p>加入新的節奏型樂器與有不同弱點的怪物，讓組合更多變。</p></li>
+            <li><h3>自訂編曲分享</h3><p>把八拍配置編碼成連結，讓朋友挑戰同一個編曲。</p></li>
+            <li><h3>節拍速度選項</h3><p>在正式關卡提供不同 BPM，讓玩家練習快慢節奏。</p></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <span>Dotdot · 公開 GitHub 專案</span>
+      <a href="#top">回到頂端 <span class="arrow" aria-hidden="true">↑</span></a>
+    </div>
+  </footer>
+</body>
+</html>

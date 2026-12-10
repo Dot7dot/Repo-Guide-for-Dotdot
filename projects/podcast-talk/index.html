@@ -1,0 +1,95 @@
+<!doctype html>
+<!-- 由 scripts/build.mjs 產生。更新 data/projects.json 後請重新建置。 -->
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f5ef">
+  <meta name="description" content="把漫畫讀書會的對談整理成可搜尋、可篩選的互動紀錄網頁。">
+  <title>Podcast Talk | Dotdot 專案索引</title>
+  <link rel="canonical" href="https://dot7dot.github.io/Repo-Guide-for-Dotdot/projects/podcast-talk/">
+  <link rel="icon" href="../../public/icon.png" type="image/png">
+  <link rel="stylesheet" href="../../public/styles.css">
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">跳到主要內容</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="../../" aria-label="Dotdot 專案索引首頁"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>Dotdot<span class="brand-period">.</span></span></a>
+      <nav aria-label="主導覽">
+        <a class="header-index" href="../../#projects">專案索引</a>
+        <a class="button button--outline" href="https://github.com/Dot7dot">GitHub <span class="arrow" aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+  <main class="shell detail" id="main" tabindex="-1">
+    <a class="back-link" href="../../#projects"><span class="arrow" aria-hidden="true">←</span> 回到專案一覽</a>
+    <header class="detail-hero tone-learn">
+      <div class="detail-meta">
+        <span class="card-category"><span class="category-mark" aria-hidden="true"></span>學習與筆記</span>
+        <span class="detail-date">建立於 <time datetime="2026-11-23">2026.11.23</time></span>
+      </div>
+      <h1>Podcast Talk</h1>
+      <p>把漫畫讀書會的對談整理成可搜尋、可篩選的互動紀錄網頁。</p>
+      <div class="detail-actions">
+        <a class="button button--outline" href="https://github.com/Dot7dot/Podcast-Talk">GitHub 原始碼 <span class="arrow" aria-hidden="true">↗</span></a>
+      </div>
+    </header>
+    <div class="detail-body">
+      <nav class="section-nav" aria-label="詳情目錄">
+        <ul><li><a href="#overview">專案簡介</a></li><li><a href="#stack">使用技術</a></li><li><a href="#architecture">架構概覽</a></li><li><a href="#implementation">詳細架構</a></li><li><a href="#ideas">未來擴充構想</a></li></ul>
+      </nav>
+      <div class="detail-content">
+        <section id="overview" class="detail-section">
+          <h2>專案簡介</h2>
+          <p>以《畫完這個再去死》為起點，整理一場三位參與者的讀書會對談。頁面有六個延伸問題、從考試到實驗室的創作歷程時間軸、兩種觀點的對照，以及十一段對話摘要。對話可依主題標籤篩選與關鍵字搜尋，並標明內容為依討論整理的摘要，不是逐字稿。</p>
+        </section>
+        <section id="stack" class="detail-section">
+          <h2>使用技術</h2>
+          <dl class="stack-list">
+            <div><dt>HTML / CSS</dt><dd>單一頁面的版面、深色主題與響應式卡片。</dd></div>
+            <div><dt>JavaScript</dt><dd>以原生程式碼把資料渲染成卡片、時間軸與可展開的對話。</dd></div>
+            <div><dt>GitHub Pages</dt><dd>純靜態檔案，無需建置即可部署。</dd></div>
+          </dl>
+        </section>
+        <section id="architecture" class="detail-section">
+          <h2>架構概覽</h2>
+          <p>所有內容以陣列寫在 index.html 的 script 中，包含對話紀錄、問題卡片與歷程片段。頁面載入時由渲染函式產生各區塊，搜尋與標籤篩選共用同一個狀態並重繪對話列表。</p>
+          <ol class="flow tone-learn" role="list" aria-label="資料流程">
+            <li>載入紀錄資料</li><li>渲染問題與時間軸</li><li>標籤與關鍵字篩選</li><li>展開對話摘要</li>
+          </ol>
+        </section>
+        <section id="implementation" class="detail-section">
+          <h2>詳細架構</h2>
+          <ul class="module-list">
+            <li>
+              <h3>內容資料</h3>
+              <p>十一段對話各有編號、標題、標籤、導言與重點條列。六張問題卡與歷程時間軸的資料也放在同一段腳本。</p>
+              <ul class="file-links" aria-label="對應原始碼"><li><a href="https://github.com/Dot7dot/Podcast-Talk/blob/main/index.html"><code>index.html</code><span class="arrow" aria-hidden="true">↗</span></a></li></ul>
+            </li>
+            <li>
+              <h3>搜尋、篩選與導覽</h3>
+              <p>對話列表依標籤與關鍵字重繪，問題卡的按鈕會清除篩選並展開對應的對話後捲動過去。頁面另有回到頂端按鈕。</p>
+              <ul class="file-links" aria-label="對應原始碼"><li><a href="https://github.com/Dot7dot/Podcast-Talk/blob/main/index.html"><code>index.html</code><span class="arrow" aria-hidden="true">↗</span></a></li></ul>
+            </li>
+          </ul>
+        </section>
+        <section id="ideas" class="detail-section ideas tone-learn">
+          <h2>未來擴充構想</h2>
+          <ul>
+            <li><h3>逐段來源標記</h3><p>為每則重點標示對應的討論時間點，方便回頭核對原話。</p></li>
+            <li><h3>主題關聯圖</h3><p>以圖形顯示不同對話之間共同出現的主題。</p></li>
+            <li><h3>下一場讀書會模板</h3><p>把資料抽成獨立檔案，可重複套用到其他書籍的紀錄。</p></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <span>Dotdot · 公開 GitHub 專案</span>
+      <a href="#top">回到頂端 <span class="arrow" aria-hidden="true">↑</span></a>
+    </div>
+  </footer>
+</body>
+</html>

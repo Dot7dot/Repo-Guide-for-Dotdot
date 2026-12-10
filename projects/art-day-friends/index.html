@@ -5,7 +5,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f7f5ef">
-  <meta name="description" content="每天畫一張給好友看，把自己的作品留在藝術日曆。">
+  <meta name="description" content="每天畫一張給好友看，24 小時內分享，作品留在自己的藝術日曆。">
   <title>Art Day Friends | Dotdot 專案索引</title>
   <link rel="canonical" href="https://dot7dot.github.io/Repo-Guide-for-Dotdot/projects/art-day-friends/">
   <link rel="icon" href="../../public/icon.png" type="image/png">
@@ -30,7 +30,7 @@
         <span class="detail-date">建立於 <time datetime="2026-11-16">2026.11.16</time></span>
       </div>
       <h1>Art Day Friends</h1>
-      <p>每天畫一張給好友看，把自己的作品留在藝術日曆。</p>
+      <p>每天畫一張給好友看，24 小時內分享，作品留在自己的藝術日曆。</p>
       <div class="detail-actions">
         <a class="button button--dark" href="https://dot7dot.github.io/Art-Day-Friends/">開啟作品 <span class="arrow" aria-hidden="true">↗</span></a>
         <a class="button button--outline" href="https://github.com/Dot7dot/Art-Day-Friends">GitHub 原始碼 <span class="arrow" aria-hidden="true">↗</span></a>
@@ -43,50 +43,66 @@
       <div class="detail-content">
         <section id="overview" class="detail-section">
           <h2>專案簡介</h2>
-          <p>用手機上傳手稿或直接在畫板畫圖，也可以記一段文字。好友能看當天的作品、留言與回覆，還能戳對方去畫圖，或到許願池與打氣區留話。自己的畫累積在本機日曆，雲端分享只保留當日的壓縮副本，留言可隨日曆備份。</p>
+          <p>用手機上傳手稿或直接在畫板畫圖，也能另外發一則文字貼文。好友能看對方 24 小時內的貼文、留言與回覆，並給愛心、戳對方去畫圖，或到許願池與打氣區留話。收到的愛心可換頭像外框，連續上傳圖片會讓名字旁亮起連勝寶石。自己的畫累積在本機日曆，雲端只保留分享期間的壓縮副本，另可在經典與深色 Chroma 主題間切換。</p>
         </section>
         <section id="stack" class="detail-section">
           <h2>使用技術</h2>
           <dl class="stack-list">
-            <div><dt>JavaScript</dt><dd>管理日更動態、日曆、畫板與備份。</dd></div>
-            <div><dt>IndexedDB</dt><dd>保存較高畫質的畫作、本機日記和留言快取。</dd></div>
-            <div><dt>Supabase</dt><dd>在有設定時提供使用者 ID 登入、好友、分享、留言、通知與管理員救援函式。</dd></div>
+            <div><dt>JavaScript</dt><dd>管理日更動態、日曆、畫板、備份、外框與主題。</dd></div>
+            <div><dt>IndexedDB</dt><dd>保存較高畫質的畫作、本機日記、留言快取與好友畫作的暫存。</dd></div>
+            <div><dt>Supabase</dt><dd>在有設定時提供使用者 ID 登入、好友、分享、留言、愛心、外框、通知與管理員救援函式。</dd></div>
             <div><dt>Canvas</dt><dd>即時繪畫，並為同一張圖輸出本機、縮圖與雲端版本。</dd></div>
+            <div><dt>內嵌 SVG</dt><dd>外框、寶石與圖示都以程式產生，跟著版面縮放。</dd></div>
           </dl>
         </section>
         <section id="architecture" class="detail-section">
           <h2>架構概覽</h2>
-          <p>本機日曆與好友分享各有一份資料。相同前端可選本機示範後端或 Supabase 後端。互動功能由資料庫觸發器與 RLS 把關，未更新資料庫時對應區塊會自動隱藏。</p>
+          <p>本機日曆與好友分享各有一份資料。相同前端可選本機示範後端或 Supabase 後端。每張貼文從上傳起分享 24 小時，期限由資料庫固定，過期後對好友隱藏並清除。愛心、外框解鎖與連勝都由資料庫函式與觸發器計算，未更新資料庫時對應區塊會自動隱藏。</p>
           <ol class="flow tone-creative" role="list" aria-label="資料流程">
-            <li>畫板或上傳</li><li>縮圖與壓縮</li><li>本機日曆</li><li>同步今日副本</li>
+            <li>畫板、上傳或寫文字</li><li>縮圖與壓縮</li><li>本機日曆</li><li>同步 24 小時副本</li>
           </ol>
         </section>
         <section id="implementation" class="detail-section">
           <h2>詳細架構</h2>
           <ul class="module-list">
             <li>
-              <h3>畫作處理</h3>
-              <p>畫板或照片得到同一套影像處理流程。本機版長邊上限 2048 px，雲端副本上限 1280 px，縮圖另行生成。</p>
-              <ul class="file-links" aria-label="對應原始碼"><li><a href="https://github.com/Dot7dot/Art-Day-Friends/blob/main/js/sketch.js"><code>js/sketch.js</code><span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="https://github.com/Dot7dot/Art-Day-Friends/blob/main/js/imaging.js"><code>js/imaging.js</code><span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="https://github.com/Dot7dot/Art-Day-Friends/blob/main/js/app.js"><code>js/app.js</code><span class="arrow" aria-hidden="true">↗</span></a></li></ul>
+              <h3>畫作處理與流量</h3>
+              <p>畫板或照片經同一套影像處理，本機版長邊上限 2048 px，雲端副本上限 1080 px 並壓成 JPEG，縮圖另行生成。別人的畫下載一次後存進裝置快取，動態圖片捲到才載入，以節省雲端流量。</p>
+              <ul class="file-links" aria-label="對應原始碼"><li><a href="https://github.com/Dot7dot/Art-Day-Friends/blob/main/js/sketch.js"><code>js/sketch.js</code><span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="https://github.com/Dot7dot/Art-Day-Friends/blob/main/js/imaging.js"><code>js/imaging.js</code><span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="https://github.com/Dot7dot/Art-Day-Friends/blob/main/js/image-cache.js"><code>js/image-cache.js</code><span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="https://github.com/Dot7dot/Art-Day-Friends/blob/main/js/camera.js"><code>js/camera.js</code><span class="arrow" aria-hidden="true">↗</span></a></li></ul>
             </li>
             <li>
               <h3>後端介面與登入</h3>
-              <p>啟動時依是否具備 Supabase 設定選擇實作。示範模式在目前的瀏覽器模擬帳號和動態，雲端模式以使用者 ID 組出內部帳號登入，舊的信箱帳號可由管理員批次改成 ID 登入。</p>
-              <ul class="file-links" aria-label="對應原始碼"><li><a href="https://github.com/Dot7dot/Art-Day-Friends/blob/main/js/backend-local.js"><code>js/backend-local.js</code><span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="https://github.com/Dot7dot/Art-Day-Friends/blob/main/js/backend-supabase.js"><code>js/backend-supabase.js</code><span class="arrow" aria-hidden="true">↗</span></a></li></ul>
+              <p>啟動時依是否具備 Supabase 設定選擇實作。示範模式在目前的瀏覽器模擬帳號、好友和每日更新，雲端模式以使用者 ID 組出內部帳號登入，舊的信箱帳號可由管理員批次改成 ID 登入。</p>
+              <ul class="file-links" aria-label="對應原始碼"><li><a href="https://github.com/Dot7dot/Art-Day-Friends/blob/main/js/backend-local.js"><code>js/backend-local.js</code><span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="https://github.com/Dot7dot/Art-Day-Friends/blob/main/js/backend-supabase.js"><code>js/backend-supabase.js</code><span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="https://github.com/Dot7dot/Art-Day-Friends/blob/main/js/config.js"><code>js/config.js</code><span class="arrow" aria-hidden="true">↗</span></a></li></ul>
             </li>
             <li>
-              <h3>互動、歸檔與救援</h3>
-              <p>RLS 控制畫作與留言的可見性。許願池、打氣區、回覆通知與戳好友都由資料庫函式和觸發器限制次數與期限，管理員可用 SQL 找人、重設密碼。本機歸檔獨立保存畫作與留言，登入畫面也能先暫存備份檔，登入後匯入。</p>
-              <ul class="file-links" aria-label="對應原始碼"><li><a href="https://github.com/Dot7dot/Art-Day-Friends/blob/main/supabase/schema.sql"><code>supabase/schema.sql</code><span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="https://github.com/Dot7dot/Art-Day-Friends/blob/main/js/archive.js"><code>js/archive.js</code><span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="https://github.com/Dot7dot/Art-Day-Friends/blob/main/js/pending-import.js"><code>js/pending-import.js</code><span class="arrow" aria-hidden="true">↗</span></a></li></ul>
+              <h3>貼文、互動與通知</h3>
+              <p>貼文分為圖片與文字兩種，同樣可留言、回覆與按愛心，回覆收在原留言下並可展開。許願池、打氣區、回覆通知與戳好友都由資料庫限制次數與期限。貼文詳細頁共用同一個視窗。</p>
+              <ul class="file-links" aria-label="對應原始碼"><li><a href="https://github.com/Dot7dot/Art-Day-Friends/blob/main/js/app.js"><code>js/app.js</code><span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="https://github.com/Dot7dot/Art-Day-Friends/blob/main/js/drawing-modal.js"><code>js/drawing-modal.js</code><span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="https://github.com/Dot7dot/Art-Day-Friends/blob/main/js/ui.js"><code>js/ui.js</code><span class="arrow" aria-hidden="true">↗</span></a></li></ul>
+            </li>
+            <li>
+              <h3>愛心、外框與連勝寶石</h3>
+              <p>收到的愛心只有畫主看得到，可用來購買頭像外框，其他外框以成就解鎖。連續幾天上傳圖片，名字旁會亮起依天數換色的寶石，七款寶石外框依最佳連勝解鎖。解鎖與購買都在伺服器端判斷。</p>
+              <ul class="file-links" aria-label="對應原始碼"><li><a href="https://github.com/Dot7dot/Art-Day-Friends/blob/main/js/frames.js"><code>js/frames.js</code><span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="https://github.com/Dot7dot/Art-Day-Friends/blob/main/js/gems.js"><code>js/gems.js</code><span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="https://github.com/Dot7dot/Art-Day-Friends/blob/main/js/streak.js"><code>js/streak.js</code><span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="https://github.com/Dot7dot/Art-Day-Friends/blob/main/js/extras.js"><code>js/extras.js</code><span class="arrow" aria-hidden="true">↗</span></a></li></ul>
+            </li>
+            <li>
+              <h3>主題與更新公告</h3>
+              <p>主題模組在經典與深色 Chroma 之間切換，選擇存在裝置上並在畫面繪出前套用。每次更新寫進更新公告清單，各裝置第一次開啟會跳出系統更新視窗。</p>
+              <ul class="file-links" aria-label="對應原始碼"><li><a href="https://github.com/Dot7dot/Art-Day-Friends/blob/main/js/theme.js"><code>js/theme.js</code><span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="https://github.com/Dot7dot/Art-Day-Friends/blob/main/css/theme.css"><code>css/theme.css</code><span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="https://github.com/Dot7dot/Art-Day-Friends/blob/main/js/changelog.js"><code>js/changelog.js</code><span class="arrow" aria-hidden="true">↗</span></a></li></ul>
+            </li>
+            <li>
+              <h3>歸檔、備份與救援</h3>
+              <p>RLS 控制貼文與留言的可見性，管理員可用 SQL 找人、重設密碼。本機歸檔獨立保存畫作、文字貼文與留言，也能匯出匯入備份，登入畫面可先暫存備份檔，登入後匯入。</p>
+              <ul class="file-links" aria-label="對應原始碼"><li><a href="https://github.com/Dot7dot/Art-Day-Friends/blob/main/supabase/schema.sql"><code>supabase/schema.sql</code><span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="https://github.com/Dot7dot/Art-Day-Friends/blob/main/js/archive.js"><code>js/archive.js</code><span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="https://github.com/Dot7dot/Art-Day-Friends/blob/main/js/pending-import.js"><code>js/pending-import.js</code><span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="https://github.com/Dot7dot/Art-Day-Friends/blob/main/js/album.js"><code>js/album.js</code><span class="arrow" aria-hidden="true">↗</span></a></li></ul>
             </li>
           </ul>
         </section>
         <section id="ideas" class="detail-section ideas tone-creative">
           <h2>未來擴充構想</h2>
           <ul>
-            <li><h3>每週共畫題目</h3><p>好友可一起參加一個主題，各自上傳並保留原有的當日可見期限。</p></li>
+            <li><h3>每週共畫題目</h3><p>好友可一起參加一個主題，各自上傳並保留原有的 24 小時分享期限。</p></li>
             <li><h3>日曆冊輸出</h3><p>選一段日期生成可列印的月曆或 PDF，保留畫作和經同意收錄的留言。</p></li>
-            <li><h3>許願池投票</h3><p>讓使用者對別人的願望表示支持，管理員可依支持數決定下一個功能。</p></li>
+            <li><h3>外框收藏頁</h3><p>把已解鎖與尚未解鎖的外框排成收藏牆，並顯示取得條件與進度。</p></li>
           </ul>
         </section>
       </div>

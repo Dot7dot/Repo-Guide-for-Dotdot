@@ -1,0 +1,107 @@
+<!doctype html>
+<!-- 由 scripts/build.mjs 產生。更新 data/projects.json 後請重新建置。 -->
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f5ef">
+  <meta name="description" content="把計畫變成一顆會成長的 3D 星球，完成階段就能發現漫步生物。">
+  <title>Roadmap Planet | Dotdot 專案索引</title>
+  <link rel="canonical" href="https://dot7dot.github.io/Repo-Guide-for-Dotdot/projects/roadmap-planet/">
+  <link rel="icon" href="../../public/icon.png" type="image/png">
+  <link rel="stylesheet" href="../../public/styles.css">
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">跳到主要內容</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="../../" aria-label="Dotdot 專案索引首頁"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>Dotdot<span class="brand-period">.</span></span></a>
+      <nav aria-label="主導覽">
+        <a class="header-index" href="../../#projects">專案索引</a>
+        <a class="button button--outline" href="https://github.com/Dot7dot">GitHub <span class="arrow" aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+  <main class="shell detail" id="main" tabindex="-1">
+    <a class="back-link" href="../../#projects"><span class="arrow" aria-hidden="true">←</span> 回到專案一覽</a>
+    <header class="detail-hero tone-tools">
+      <div class="detail-meta">
+        <span class="card-category"><span class="category-mark" aria-hidden="true"></span>實用工具</span>
+        <span class="detail-date">建立於 <time datetime="2026-11-30">2026.11.30</time></span>
+      </div>
+      <h1>Roadmap Planet</h1>
+      <p>把計畫變成一顆會成長的 3D 星球，完成階段就能發現漫步生物。</p>
+      <div class="detail-actions">
+        <a class="button button--outline" href="https://github.com/Dot7dot/Roadmap-Planet">GitHub 原始碼 <span class="arrow" aria-hidden="true">↗</span></a>
+      </div>
+    </header>
+    <div class="detail-body">
+      <nav class="section-nav" aria-label="詳情目錄">
+        <ul><li><a href="#overview">專案簡介</a></li><li><a href="#stack">使用技術</a></li><li><a href="#architecture">架構概覽</a></li><li><a href="#implementation">詳細架構</a></li><li><a href="#ideas">未來擴充構想</a></li></ul>
+      </nav>
+      <div class="detail-content">
+        <section id="overview" class="detail-section">
+          <h2>專案簡介</h2>
+          <p>每個計畫是一顆星球，並分成數個階段。完成階段會推進星球生態，進度達到里程碑時會發現新的漫步生物，累積的圖鑑再解鎖更多星域。共有八個星域、88 種生物，每個星域有各自的地形、紋理與地標，也各有一種大型和巨型生物。星球可拖曳旋轉與縮放，若 WebGL 2 無法啟動則改用相容模式。</p>
+        </section>
+        <section id="stack" class="detail-section">
+          <h2>使用技術</h2>
+          <dl class="stack-list">
+            <div><dt>Three.js</dt><dd>渲染星球地形、大氣、雲層、地標與生物貼紙。</dd></div>
+            <div><dt>JavaScript ES Modules</dt><dd>將星球場景、輸入、對話框與資料拆成獨立模組。</dd></div>
+            <div><dt>GLSL</dt><dd>在著色器中處理地表、液體與雲層的外觀。</dd></div>
+            <div><dt>Tailwind CSS</dt><dd>預先產生靜態樣式表，不需要在瀏覽器端編譯。</dd></div>
+            <div><dt>localStorage</dt><dd>保存星球、階段與圖鑑進度。</dd></div>
+          </dl>
+        </section>
+        <section id="architecture" class="detail-section">
+          <h2>架構概覽</h2>
+          <p>app.js 管理應用狀態、畫面切換與存檔，生物資料由各星域的 catalog.js 提供，並由 catalog 模組整理成物種索引。3D 部分由星球世界模組依星球 ID 產生地形與裝飾，再交給場景模組渲染；輸入與對話框各有獨立控制器。</p>
+          <ol class="flow tone-tools" role="list" aria-label="資料流程">
+            <li>建立星球與階段</li><li>完成階段並計算進度</li><li>達到里程碑發現生物</li><li>更新圖鑑並解鎖星域</li><li>重繪 3D 星球</li>
+          </ol>
+        </section>
+        <section id="implementation" class="detail-section">
+          <h2>詳細架構</h2>
+          <ul class="module-list">
+            <li>
+              <h3>星域與生物資料</h3>
+              <p>設定檔定義八個星域的名稱、配色與解鎖所需的圖鑑數量。各星域的 catalog.js 列出生物的稀有度、家族、體長與一般與色違圖片，catalog 模組再整理成索引與大型、巨型的倍率。</p>
+              <ul class="file-links" aria-label="對應原始碼"><li><a href="https://github.com/Dot7dot/Roadmap-Planet/blob/main/js/config.js"><code>js/config.js</code><span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="https://github.com/Dot7dot/Roadmap-Planet/blob/main/js/catalog.js"><code>js/catalog.js</code><span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="https://github.com/Dot7dot/Roadmap-Planet/blob/main/assets/creatures/emerald/catalog.js"><code>assets/creatures/emerald/catalog.js</code><span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="https://github.com/Dot7dot/Roadmap-Planet/blob/main/assets/creatures/astral/catalog.js"><code>assets/creatures/astral/catalog.js</code><span class="arrow" aria-hidden="true">↗</span></a></li></ul>
+            </li>
+            <li>
+              <h3>地形與星球世界</h3>
+              <p>以星球 ID 作為種子，由雜訊場產生地形與海平面。世界模組組合地表、大氣、雲層、極光與地表裝飾，並在每個星域用各自的環境設定調整地貌與地標。</p>
+              <ul class="file-links" aria-label="對應原始碼"><li><a href="https://github.com/Dot7dot/Roadmap-Planet/blob/main/js/terrain-field.js"><code>js/terrain-field.js</code><span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="https://github.com/Dot7dot/Roadmap-Planet/blob/main/js/planet-terrain.js"><code>js/planet-terrain.js</code><span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="https://github.com/Dot7dot/Roadmap-Planet/blob/main/js/planet-surface.js"><code>js/planet-surface.js</code><span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="https://github.com/Dot7dot/Roadmap-Planet/blob/main/js/planet-atmosphere.js"><code>js/planet-atmosphere.js</code><span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="https://github.com/Dot7dot/Roadmap-Planet/blob/main/js/planet-decorations.js"><code>js/planet-decorations.js</code><span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="https://github.com/Dot7dot/Roadmap-Planet/blob/main/js/planet-world.js"><code>js/planet-world.js</code><span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="https://github.com/Dot7dot/Roadmap-Planet/blob/main/js/environments/index.js"><code>js/environments/index.js</code><span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="https://github.com/Dot7dot/Roadmap-Planet/blob/main/js/environments/emerald.js"><code>js/environments/emerald.js</code><span class="arrow" aria-hidden="true">↗</span></a></li></ul>
+            </li>
+            <li>
+              <h3>場景與互動</h3>
+              <p>場景模組負責渲染、生物貼紙與相機，輸入模組處理拖曳、滾輪、雙指縮放與方向鍵旋轉，縮放範圍為 35% 至 300%。相容模式以 2D 畫布保留旋轉、縮放與生物顯示。</p>
+              <ul class="file-links" aria-label="對應原始碼"><li><a href="https://github.com/Dot7dot/Roadmap-Planet/blob/main/js/planet-scene.js"><code>js/planet-scene.js</code><span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="https://github.com/Dot7dot/Roadmap-Planet/blob/main/js/planet-input.js"><code>js/planet-input.js</code><span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="https://github.com/Dot7dot/Roadmap-Planet/blob/main/js/planet-canvas.js"><code>js/planet-canvas.js</code><span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="https://github.com/Dot7dot/Roadmap-Planet/blob/main/js/dialogs.js"><code>js/dialogs.js</code><span class="arrow" aria-hidden="true">↗</span></a></li></ul>
+            </li>
+            <li>
+              <h3>應用狀態與介面</h3>
+              <p>主程式處理星球列表、階段勾選、圖鑑篩選與存檔，並依圖鑑數量判斷星域是否解鎖。介面採 Tailwind 樣式，頁面結構集中在 index.html。</p>
+              <ul class="file-links" aria-label="對應原始碼"><li><a href="https://github.com/Dot7dot/Roadmap-Planet/blob/main/js/app.js"><code>js/app.js</code><span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="https://github.com/Dot7dot/Roadmap-Planet/blob/main/index.html"><code>index.html</code><span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="https://github.com/Dot7dot/Roadmap-Planet/blob/main/styles/site.css"><code>styles/site.css</code><span class="arrow" aria-hidden="true">↗</span></a></li></ul>
+            </li>
+          </ul>
+        </section>
+        <section id="ideas" class="detail-section ideas tone-tools">
+          <h2>未來擴充構想</h2>
+          <ul>
+            <li><h3>階段備註與截止日</h3><p>為每個階段加上說明與日期，讓星球也能追蹤時程。</p></li>
+            <li><h3>星球成長回放</h3><p>記錄每次完成階段的星球畫面，並以縮時方式回看。</p></li>
+            <li><h3>匯出與備份</h3><p>把星球與圖鑑匯出為檔案，在不同瀏覽器間搬移進度。</p></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <span>Dotdot · 公開 GitHub 專案</span>
+      <a href="#top">回到頂端 <span class="arrow" aria-hidden="true">↑</span></a>
+    </div>
+  </footer>
+</body>
+</html>

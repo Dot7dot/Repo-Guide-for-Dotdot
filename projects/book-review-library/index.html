@@ -43,7 +43,7 @@
       <div class="detail-content">
         <section id="overview" class="detail-section">
           <h2>專案簡介</h2>
-          <p>用不同書架管理閱讀筆記，在每本書中放入心得和多張照片。可跨書架搜尋書名、作者和心得，匯出含照片的 JSON 備份。</p>
+          <p>用木質調的書架管理閱讀筆記，每個書架有八種顏色可選。每本書可放入心得和多張照片，也能把其中一張設為封面。可跨書架搜尋書名、作者和心得並標出命中的字，匯出含照片的 JSON 備份。介面採白色新擬物風格，帶木紋與黃銅點綴，支援深色模式。</p>
         </section>
         <section id="stack" class="detail-section">
           <h2>使用技術</h2>
@@ -51,11 +51,12 @@
             <div><dt>IndexedDB</dt><dd>以獨立儲存區保存書架、書籍、照片和中繼資料。</dd></div>
             <div><dt>Canvas</dt><dd>壓縮匯入照片，減少裝置上的儲存用量。</dd></div>
             <div><dt>PWA</dt><dd>以 Service Worker 提供離線開啟及主畫面安裝。</dd></div>
+            <div><dt>CSS 設計變數</dt><dd>以色彩、字級與陰影變數組出新擬物主題，並用 View Transitions 切換頁面。</dd></div>
           </dl>
         </section>
         <section id="architecture" class="detail-section">
           <h2>架構概覽</h2>
-          <p>書籍文字與照片位元組分開保存。文字可自動儲存，照片新增或刪除和書籍索引更新由同一筆交易完成。</p>
+          <p>書籍文字與照片位元組分開保存。文字可自動儲存，照片新增或刪除和書籍索引更新由同一筆交易完成。介面的色彩與動態集中在樣式變數，資料層和影像處理不受改版影響。</p>
           <ol class="flow tone-learn" role="list" aria-label="資料流程">
             <li>選書架與書籍</li><li>記錄心得或選圖</li><li>寫入本機資料庫</li><li>搜尋或匯出</li>
           </ol>
@@ -75,8 +76,13 @@
             </li>
             <li>
               <h3>瀏覽與離線</h3>
-              <p>應用層處理書架路由、全域搜尋、內嵌照片檢視及備份。Service Worker 快取網站殼，離線時仍可開啟本機筆記。</p>
-              <ul class="file-links" aria-label="對應原始碼"><li><a href="https://github.com/Dot7dot/Book-Review-Library/blob/main/js/app.js"><code>js/app.js</code><span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="https://github.com/Dot7dot/Book-Review-Library/blob/main/sw.js"><code>sw.js</code><span class="arrow" aria-hidden="true">↗</span></a></li></ul>
+              <p>應用層處理書架路由、全域搜尋、內嵌照片檢視及備份。頁面切換使用 View Transitions，標題在捲動時收成頂端列。Service Worker 快取網站殼，離線時仍可開啟本機筆記。</p>
+              <ul class="file-links" aria-label="對應原始碼"><li><a href="https://github.com/Dot7dot/Book-Review-Library/blob/main/js/app.js"><code>js/app.js</code><span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="https://github.com/Dot7dot/Book-Review-Library/blob/main/sw.js"><code>sw.js</code><span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="https://github.com/Dot7dot/Book-Review-Library/blob/main/manifest.webmanifest"><code>manifest.webmanifest</code><span class="arrow" aria-hidden="true">↗</span></a></li></ul>
+            </li>
+            <li>
+              <h3>主題與共用元件</h3>
+              <p>樣式檔定義白色新擬物主題、木質書脊與黃銅線，按鈕以雙層陰影凸起並在滑過時填色。共用介面模組負責提示、底部選單，並依真實對比度選擇書脊文字顏色，選單可拖曳關閉。</p>
+              <ul class="file-links" aria-label="對應原始碼"><li><a href="https://github.com/Dot7dot/Book-Review-Library/blob/main/css/style.css"><code>css/style.css</code><span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="https://github.com/Dot7dot/Book-Review-Library/blob/main/js/ui.js"><code>js/ui.js</code><span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="https://github.com/Dot7dot/Book-Review-Library/blob/main/index.html"><code>index.html</code><span class="arrow" aria-hidden="true">↗</span></a></li></ul>
             </li>
           </ul>
         </section>

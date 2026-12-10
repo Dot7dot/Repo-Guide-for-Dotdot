@@ -32,7 +32,6 @@
       <h1>Random Ppl Talk</h1>
       <p>扮演酒保，和隨機客人閒聊並猜出他的職業。</p>
       <div class="detail-actions">
-        <a class="button button--dark" href="https://dot7dot.github.io/Random-Ppl-Talk/">開啟作品 <span class="arrow" aria-hidden="true">↗</span></a>
         <a class="button button--outline" href="https://github.com/Dot7dot/Random-Ppl-Talk">GitHub 原始碼 <span class="arrow" aria-hidden="true">↗</span></a>
       </div>
     </header>
@@ -43,41 +42,47 @@
       <div class="detail-content">
         <section id="overview" class="detail-section">
           <h2>專案簡介</h2>
-          <p>每一關會有一位隨機組成的虛構客人坐到吧台前，你要在限定的訊息次數內，從閒聊的線索猜出對方的職業。客人由瀏覽器內的小型語言模型扮演，不會直接說出職稱，也不能直接問職業。通過的關卡越多，可用的訊息次數越少。</p>
+          <p>每一關會有一位隨機組成的虛構客人坐到吧台前，你要在限定的訊息次數內，從閒聊的線索猜出對方的職業。客人由玩家自己電腦上的本機語言模型扮演，不會直接說出職稱，也不能直接問職業。初始 10 次，每通過 5 關少 1 次，最低 3 次。遊戲以 Windows 壓縮檔發布，由啟動器下載模型後開啟瀏覽器遊玩。</p>
         </section>
         <section id="stack" class="detail-section">
           <h2>使用技術</h2>
           <dl class="stack-list">
-            <div><dt>WebLLM / WebGPU</dt><dd>在瀏覽器執行 Qwen2.5 小模型，扮演客人並協助判定猜測。</dd></div>
-            <div><dt>JavaScript</dt><dd>以原生 ES Modules 實作回合流程、規則判定和提示詞組裝。</dd></div>
+            <div><dt>llama.cpp / Qwen3 GGUF</dt><dd>由 llama-server 在本機執行 Qwen3-8B（可選 4B 或純 CPU 版本），同時提供遊戲頁面與 OpenAI 相容 API。</dd></div>
+            <div><dt>JavaScript</dt><dd>以原生 ES Modules 實作回合流程、訊息分類、規則判定和提示詞組裝。</dd></div>
+            <div><dt>PowerShell 啟動器</dt><dd>Windows 批次檔呼叫啟動器，下載 llama.cpp 與模型後啟動伺服器並開啟瀏覽器。</dd></div>
             <div><dt>JSON 角色資料</dt><dd>隨機組合職業、個人資訊、特質與經歷四份各自獨立的資料。</dd></div>
-            <div><dt>GitHub Actions</dt><dd>推送到 main 後自動部署到 GitHub Pages。</dd></div>
+            <div><dt>Node.js</dt><dd>以內建測試執行器、假伺服器與模糊測試驗證規則，並打包發布壓縮檔。</dd></div>
           </dl>
         </section>
         <section id="architecture" class="detail-section">
           <h2>架構概覽</h2>
-          <p>回合規則和猜測判定由確定性程式處理，模型只負責以角色口吻回覆。規則書轉成精簡提示詞，與壓縮過的人物資料一起送給模型。網址加上測試參數可改用假模型，不必下載模型。</p>
+          <p>回合規則、訊息分類和猜測判定都由確定性程式處理，模型只負責以角色口吻回覆。程式先分類每則訊息，空白、過長、亂碼、直接問職業或一次猜多個都由固定句回覆；其餘依判定結果在提示詞附上隱藏指令，並檢查回覆是否洩漏職稱或宣布勝負。網址加 ?mock=1 或搭配假伺服器可在不下載模型時測試。</p>
           <ol class="flow tone-play" role="list" aria-label="資料流程">
-            <li>隨機抽出客人</li><li>送出閒聊訊息</li><li>規則檢查與模型回覆</li><li>判定猜測並計次</li>
+            <li>隨機抽出客人</li><li>分類訊息與規則檢查</li><li>判定猜測並附上指令</li><li>模型回覆並檢查洩漏</li>
           </ol>
         </section>
         <section id="implementation" class="detail-section">
           <h2>詳細架構</h2>
           <ul class="module-list">
             <li>
-              <h3>角色資料與提示詞</h3>
-              <p>從四個資料夾各抽一份 JSON 組成客人，再依字數預算壓縮成人物區塊。規則書的精簡版與人物資料一起組成系統提示詞。</p>
+              <h3>角色資料與規則書</h3>
+              <p>從四個資料夾各抽一份 JSON 組成客人，再依字數預算壓縮成人物區塊。規則書的精簡版與人物資料一起組成系統提示詞，並依每回合判定附上隱藏指令。</p>
               <ul class="file-links" aria-label="對應原始碼"><li><a href="https://github.com/Dot7dot/Random-Ppl-Talk/blob/main/js/data.js"><code>js/data.js</code><span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="https://github.com/Dot7dot/Random-Ppl-Talk/blob/main/js/prompt.js"><code>js/prompt.js</code><span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="https://github.com/Dot7dot/Random-Ppl-Talk/blob/main/skill.md"><code>skill.md</code><span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="https://github.com/Dot7dot/Random-Ppl-Talk/blob/main/scripts/sync-data.mjs"><code>scripts/sync-data.mjs</code><span class="arrow" aria-hidden="true">↗</span></a></li></ul>
             </li>
             <li>
-              <h3>規則與猜測判定</h3>
-              <p>規則層計算每關次數、偵測直接問職業，並以兩道關卡先抽出猜測的職稱，再與答案比對。接近的猜測才交給模型確認，模型無法把不相關的猜測判為答對。</p>
-              <ul class="file-links" aria-label="對應原始碼"><li><a href="https://github.com/Dot7dot/Random-Ppl-Talk/blob/main/js/rules.js"><code>js/rules.js</code><span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="https://github.com/Dot7dot/Random-Ppl-Talk/blob/main/tests/rules.test.mjs"><code>tests/rules.test.mjs</code><span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="https://github.com/Dot7dot/Random-Ppl-Talk/blob/main/tests/judge.test.mjs"><code>tests/judge.test.mjs</code><span class="arrow" aria-hidden="true">↗</span></a></li></ul>
+              <h3>訊息分類與猜測判定</h3>
+              <p>規則層計算每關次數，把訊息分成直接問職業、亂碼、過長、一次猜多個、重複猜測、單一猜測等類型。猜測先抽出職稱再比對答案，接近的才交給模型確認，模型無法單獨判定答對，回覆若洩漏職稱或宣布勝負會被擋下重試。</p>
+              <ul class="file-links" aria-label="對應原始碼"><li><a href="https://github.com/Dot7dot/Random-Ppl-Talk/blob/main/js/rules.js"><code>js/rules.js</code><span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="https://github.com/Dot7dot/Random-Ppl-Talk/blob/main/tests/rules.test.mjs"><code>tests/rules.test.mjs</code><span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="https://github.com/Dot7dot/Random-Ppl-Talk/blob/main/tests/judge.test.mjs"><code>tests/judge.test.mjs</code><span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="https://github.com/Dot7dot/Random-Ppl-Talk/blob/main/tests/classify.test.mjs"><code>tests/classify.test.mjs</code><span class="arrow" aria-hidden="true">↗</span></a></li></ul>
             </li>
             <li>
               <h3>本機模型與遊戲流程</h3>
-              <p>載入器檢查 WebGPU 並依裝置選擇模型，限制單次只生成一段並裁剪過長的對話。遊戲主程式管理關卡、存檔還原與裝置遺失後的重新載入。</p>
+              <p>用戶端連到同源的 llama-server，串行處理聊天與判定，並裁剪過長的對話以符合上下文長度。遊戲主程式管理關卡、存檔還原與失敗時退還次數。</p>
               <ul class="file-links" aria-label="對應原始碼"><li><a href="https://github.com/Dot7dot/Random-Ppl-Talk/blob/main/js/llm.js"><code>js/llm.js</code><span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="https://github.com/Dot7dot/Random-Ppl-Talk/blob/main/js/game.js"><code>js/game.js</code><span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="https://github.com/Dot7dot/Random-Ppl-Talk/blob/main/js/fake-engine.js"><code>js/fake-engine.js</code><span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="https://github.com/Dot7dot/Random-Ppl-Talk/blob/main/js/debug.js"><code>js/debug.js</code><span class="arrow" aria-hidden="true">↗</span></a></li></ul>
+            </li>
+            <li>
+              <h3>Windows 啟動器與發布</h3>
+              <p>批次檔呼叫 PowerShell 啟動器，首次執行下載 llama.cpp 與 Qwen3 模型，可選 4B 輕量或純 CPU 模式。建置腳本把遊戲與啟動器打包成壓縮檔，假的 llama-server 讓任何作業系統都能測流程。</p>
+              <ul class="file-links" aria-label="對應原始碼"><li><a href="https://github.com/Dot7dot/Random-Ppl-Talk/blob/main/Start-Game.bat"><code>Start-Game.bat</code><span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="https://github.com/Dot7dot/Random-Ppl-Talk/blob/main/launcher/start.ps1"><code>launcher/start.ps1</code><span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="https://github.com/Dot7dot/Random-Ppl-Talk/blob/main/launcher/setup.ps1"><code>launcher/setup.ps1</code><span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="https://github.com/Dot7dot/Random-Ppl-Talk/blob/main/scripts/build-zip.mjs"><code>scripts/build-zip.mjs</code><span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="https://github.com/Dot7dot/Random-Ppl-Talk/blob/main/scripts/fake-llama-server.mjs"><code>scripts/fake-llama-server.mjs</code><span class="arrow" aria-hidden="true">↗</span></a></li></ul>
             </li>
           </ul>
         </section>

@@ -1,0 +1,106 @@
+<!doctype html>
+<!-- 由 scripts/build.mjs 產生。更新 data/projects.json 後請重新建置。 -->
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f5ef">
+  <meta name="description" content="替每個版本、每隻寶可夢記錄色違遭遇次數的手機計數器。">
+  <title>Shiny Hunter Dot | Dotdot 專案索引</title>
+  <link rel="canonical" href="https://dot7dot.github.io/Repo-Guide-for-Dotdot/projects/shiny-hunter-dot/">
+  <link rel="icon" href="../../public/icon.png" type="image/png">
+  <link rel="stylesheet" href="../../public/styles.css">
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">跳到主要內容</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="../../" aria-label="Dotdot 專案索引首頁"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>Dotdot<span class="brand-period">.</span></span></a>
+      <nav aria-label="主導覽">
+        <a class="header-index" href="../../#projects">專案索引</a>
+        <a class="button button--outline" href="https://github.com/Dot7dot">GitHub <span class="arrow" aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+  <main class="shell detail" id="main" tabindex="-1">
+    <a class="back-link" href="../../#projects"><span class="arrow" aria-hidden="true">←</span> 回到專案一覽</a>
+    <header class="detail-hero tone-tools">
+      <div class="detail-meta">
+        <span class="card-category"><span class="category-mark" aria-hidden="true"></span>實用工具</span>
+        <span class="detail-date">建立於 <time datetime="2026-12-06">2026.12.06</time></span>
+      </div>
+      <h1>Shiny Hunter Dot</h1>
+      <p>替每個版本、每隻寶可夢記錄色違遭遇次數的手機計數器。</p>
+      <div class="detail-actions">
+        <a class="button button--outline" href="https://github.com/Dot7dot/Shiny-Hunter-Dot">GitHub 原始碼 <span class="arrow" aria-hidden="true">↗</span></a>
+      </div>
+    </header>
+    <div class="detail-body">
+      <nav class="section-nav" aria-label="詳情目錄">
+        <ul><li><a href="#overview">專案簡介</a></li><li><a href="#stack">使用技術</a></li><li><a href="#architecture">架構概覽</a></li><li><a href="#implementation">詳細架構</a></li><li><a href="#ideas">未來擴充構想</a></li></ul>
+      </nav>
+      <div class="detail-content">
+        <section id="overview" class="detail-section">
+          <h2>專案簡介</h2>
+          <p>首頁是 #0001 起的圖鑑方塊，點進一隻就能一直點擊累積連鎖與全域次數。每個遊戲版本的計數完全分開，色違機率依世代自動套用，也可新增自訂版本。抓到後按「抓到了」會記下日期與遇到次數並歸零，資料庫頁可看總遭遇、各版本統計和色違收藏牆。</p>
+        </section>
+        <section id="stack" class="detail-section">
+          <h2>使用技術</h2>
+          <dl class="stack-list">
+            <div><dt>JavaScript</dt><dd>以原生 ES Modules 實作路由、圖鑑、計數頁與資料庫，沒有外部函式庫。</dd></div>
+            <div><dt>localStorage</dt><dd>把所有計數存成同一份 JSON，離開頁面時立即寫入並請瀏覽器持續保存。</dd></div>
+            <div><dt>PWA manifest</dt><dd>可加入主畫面當 App 使用，網址以 hash 路由支援上一頁。</dd></div>
+            <div><dt>PokéAPI sprites</dt><dd>圖鑑小圖、色違小圖與官方色違插圖直接從 PokeAPI 圖庫讀取。</dd></div>
+          </dl>
+        </section>
+        <section id="architecture" class="detail-section">
+          <h2>架構概覽</h2>
+          <p>所有資料放在 localStorage 的單一 JSON 物件，以「版本:圖鑑編號」為鍵保存計數、連鎖、每日次數與抓到紀錄。儲存層集中處理點擊、復原、統計與備份驗證，介面層只負責路由和畫面。圖鑑名稱與版本清單是獨立的靜態資料。</p>
+          <ol class="flow tone-tools" role="list" aria-label="資料流程">
+            <li>選版本與寶可夢</li><li>點擊累積連鎖與全域</li><li>抓到後記錄並歸零</li><li>統計與備份</li>
+          </ol>
+        </section>
+        <section id="implementation" class="detail-section">
+          <h2>詳細架構</h2>
+          <ul class="module-list">
+            <li>
+              <h3>版本與圖鑑資料</h3>
+              <p>遊戲清單定義每個版本的名稱、色違機率分母與圖鑑範圍，第一世代版本標為沒有色違。圖鑑檔收錄 #0001 到 #1025 的繁中、英文、日文和簡中名稱，搜尋時可用任一語言。</p>
+              <ul class="file-links" aria-label="對應原始碼"><li><a href="https://github.com/Dot7dot/Shiny-Hunter-Dot/blob/main/js/games.js"><code>js/games.js</code><span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="https://github.com/Dot7dot/Shiny-Hunter-Dot/blob/main/js/dex.js"><code>js/dex.js</code><span class="arrow" aria-hidden="true">↗</span></a></li></ul>
+            </li>
+            <li>
+              <h3>計數與儲存</h3>
+              <p>儲存層提供連鎖與全域點擊、記憶體內的復原堆疊、手動設定數字、抓到紀錄與統計。載入和匯入備份都經過同一套整理流程，格式不對會被拒絕，並以 1-(1-1/機率)^次數 估算至今遇到色違的機率。</p>
+              <ul class="file-links" aria-label="對應原始碼"><li><a href="https://github.com/Dot7dot/Shiny-Hunter-Dot/blob/main/js/store.js"><code>js/store.js</code><span class="arrow" aria-hidden="true">↗</span></a></li></ul>
+            </li>
+            <li>
+              <h3>圖鑑、計數頁與資料庫</h3>
+              <p>主程式依 hash 路由切換圖鑑、計數頁和資料庫。圖鑑可依世代跳轉、搜尋和只看進行中；計數頁支援左右換隻、按住數字輸入，以及桌機快捷鍵。</p>
+              <ul class="file-links" aria-label="對應原始碼"><li><a href="https://github.com/Dot7dot/Shiny-Hunter-Dot/blob/main/js/app.js"><code>js/app.js</code><span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="https://github.com/Dot7dot/Shiny-Hunter-Dot/blob/main/index.html"><code>index.html</code><span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="https://github.com/Dot7dot/Shiny-Hunter-Dot/blob/main/css/style.css"><code>css/style.css</code><span class="arrow" aria-hidden="true">↗</span></a></li></ul>
+            </li>
+            <li>
+              <h3>共用視窗元件</h3>
+              <p>底部視窗、提示、確認與輸入數字視窗集中在小工具模組。提示一次只留一個，並可附上「復原」按鈕。</p>
+              <ul class="file-links" aria-label="對應原始碼"><li><a href="https://github.com/Dot7dot/Shiny-Hunter-Dot/blob/main/js/ui.js"><code>js/ui.js</code><span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="https://github.com/Dot7dot/Shiny-Hunter-Dot/blob/main/manifest.webmanifest"><code>manifest.webmanifest</code><span class="arrow" aria-hidden="true">↗</span></a></li></ul>
+            </li>
+          </ul>
+        </section>
+        <section id="ideas" class="detail-section ideas tone-tools">
+          <h2>未來擴充構想</h2>
+          <ul>
+            <li><h3>狩獵方法與機率修正</h3><p>為不同狩獵方法記錄額外機率加成，讓機率估算更貼近實際玩法。</p></li>
+            <li><h3>計數時間軸圖</h3><p>把每日次數畫成折線，看出哪幾天投入最多。</p></li>
+            <li><h3>色違收藏分享圖</h3><p>把收藏牆輸出成一張圖，方便分享成果。</p></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <span>Dotdot · 公開 GitHub 專案</span>
+      <a href="#top">回到頂端 <span class="arrow" aria-hidden="true">↑</span></a>
+    </div>
+  </footer>
+</body>
+</html>
